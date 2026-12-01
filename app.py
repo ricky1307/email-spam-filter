@@ -16,7 +16,18 @@ st.set_page_config(
     page_icon="🛡️",
     layout="centered",
 )
+from datetime import datetime, timezone, timedelta
 
+if "sudah_dicatat" not in st.session_state:
+    st.session_state["sudah_dicatat"] = True
+    wib = timezone(timedelta(hours=7))
+    waktu_akses = datetime.now(wib).strftime("%Y-%m-%d %H:%M:%S WIB")
+
+    headers = st.context.headers
+    perangkat = headers.get("User-Agent", "Tidak diketahui")
+    ip_pengunjung = headers.get("X-Forwarded-For", "Tersembunyi")
+
+    print(f"[VISITOR LOG] Waktu: {waktu_akses} | IP: {ip_pengunjung} | Perangkat: {perangkat}")
 
 @st.cache_resource
 def muat_model():
